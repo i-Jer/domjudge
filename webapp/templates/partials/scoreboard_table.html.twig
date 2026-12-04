@@ -23,7 +23,7 @@
 
 {% if maxWidth > 0 %}
     <style>
-        .forceWidth {
+        .scoreboard .forceWidth {
             max-width: {{ maxWidth }}px;
         }
     </style>
@@ -97,8 +97,10 @@
                         {% set link = path('jury_problem', {'probId': problem.probid}) %}
                     {% elseif problem.problem.problemstatementType is not empty %}
                         {% if public %}
-                            {% set link = path('public_problem_statement', {probId: problem.probid}) %}
-                            {% set target = '_blank' %}
+                            {% if problem.contest.problemsetPublic or is_granted('ROLE_TEAM') %}
+                                {% set link = path('public_problem_statement', {probId: problem.probid}) %}
+                                {% set target = '_blank' %}
+                            {% endif %}
                         {% else %}
                             {% set link = path('team_problem_statement', {probId: problem.probid}) %}
                             {% set target = '_blank' %}

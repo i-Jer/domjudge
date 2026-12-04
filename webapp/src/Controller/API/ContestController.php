@@ -364,7 +364,7 @@ class ContestController extends AbstractRestController
 
         $hasAccess = $this->dj->checkrole('jury') ||
             $this->dj->checkrole('api_reader') ||
-            $contest?->getFreezeData()->started();
+            ($contest?->getFreezeData()->started() && $this->dj->canViewProblemset($contest));
 
         if (!$hasAccess) {
             throw new AccessDeniedHttpException();
@@ -945,6 +945,10 @@ class ContestController extends AbstractRestController
 
         if ($contest === null) {
             throw new NotFoundHttpException(sprintf('Object with ID \'%s\' not found', $request->attributes->get('cid')));
+        }
+
+        if (!$this->dj->canViewProblemset($contest)) {
+            throw new AccessDeniedHttpException();
         }
 
         return $this->dj->getSamplesZipForContest($contest);

@@ -145,6 +145,15 @@ class ContestType extends AbstractExternalIdEntityType
             ],
             'help' => 'When the public scoreboard is enabled, everyone can see it without logging in. When disabled, only logged in users/teams can see the scoreboard.',
         ]);
+        $builder->add('problemsetPublic', ChoiceType::class, [
+            'expanded' => true,
+            'label' => 'Make problemset public',
+            'choices' => [
+                'Yes' => true,
+                'No' => false,
+            ],
+            'help' => 'When enabled, anonymous visitors can open the problem statements, attachments and samples (after the contest has started) from the public pages. When disabled, only jury members and logged in teams can see them.',
+        ]);
         $builder->add('openToAllTeams', ChoiceType::class, [
             'expanded' => true,
             'label' => 'Open contest to all teams',

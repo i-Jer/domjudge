@@ -430,6 +430,10 @@ class ProblemController extends AbstractRestController implements QueryObjectTra
         /** @var ContestProblem $contestProblem */
         $contestProblem = $contestProblemData[0];
 
+        if (!$this->dj->canViewProblemset($contestProblem->getContest())) {
+            throw new AccessDeniedHttpException();
+        }
+
         if ($contestProblem->getProblem()->getProblemstatementType() !== 'pdf') {
             throw new NotFoundHttpException(sprintf('Problem with ID \'%s\' has no PDF statement', $id));
         }
@@ -469,6 +473,10 @@ class ProblemController extends AbstractRestController implements QueryObjectTra
 
         /** @var ContestProblem $contestProblem */
         $contestProblem = $contestProblemData[0];
+
+        if (!$this->dj->canViewProblemset($contestProblem->getContest())) {
+            throw new AccessDeniedHttpException();
+        }
 
         /** @var ProblemAttachment|null $attachment */
         $attachment = $this->em->createQueryBuilder()

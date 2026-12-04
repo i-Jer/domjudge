@@ -236,6 +236,25 @@ class DOMJudgeService
         return $this->authorizationChecker->isGranted('ROLE_' . strtoupper($rolename));
     }
 
+    /**
+     * Whether the current visitor may see the problemset (statements,
+     * attachments, samples) of the given contest through the public pages
+     * or the API. Jury members, API readers and logged in users always can;
+     * anonymous visitors only when the contest's problemset is public.
+     */
+    public function canViewProblemset(?Contest $contest): bool
+    {
+        if ($contest === null) {
+            return false;
+        }
+        if ($contest->isProblemsetPublic()) {
+            return true;
+        }
+        return $this->checkrole('jury') ||
+            $this->checkrole('api_reader') ||
+            $this->checkrole('team');
+    }
+
     public function getClientIp(): string
     {
         return $this->requestStack->getMainRequest()->getClientIp();

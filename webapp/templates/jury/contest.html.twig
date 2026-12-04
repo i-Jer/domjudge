@@ -171,6 +171,13 @@
                     <td></td>
                 </tr>
                 <tr>
+                    <th>Problemset publicly visible</th>
+                    <td>
+                        {% include 'jury/partials/contest_toggle.html.twig' with {type: 'problemset', enabled: contest.problemsetPublic} %}
+                    </td>
+                    <td></td>
+                </tr>
+                <tr>
                     <th>Open to all teams</th>
                     <td>{{ contest.openToAllTeams | printYesNo }}</td>
                     <td></td>

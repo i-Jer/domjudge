@@ -208,6 +208,14 @@ class ContestController extends BaseController
                     'enabled' => $contest->getPublic(),
                 ],
             ];
+            $contestdata['problemset_public'] = [
+                'toggle_partial' => 'contest_toggle.html.twig',
+                'partial_arguments' => [
+                    'type' => 'problemset',
+                    'contest' => $contest,
+                    'enabled' => $contest->isProblemsetPublic(),
+                ],
+            ];
             if ($contest->isOpenToAllTeams()) {
                 $contestdata['num_teams'] = ['value' => 'all'];
             } else {
@@ -361,7 +369,7 @@ class ContestController extends BaseController
         ]);
     }
 
-    #[Route(path: '/{contestId}/toggle/{type<submit|balloons|tiebreaker|medals|public>}', name: 'jury_contest_toggle')]
+    #[Route(path: '/{contestId}/toggle/{type<submit|balloons|tiebreaker|medals|public|problemset>}', name: 'jury_contest_toggle')]
     public function toggleSubmitAction(
         RouterInterface $router,
         Request $request,
@@ -395,6 +403,10 @@ class ContestController extends BaseController
             case 'public':
                 $contest->setPublic($value);
                 $label = 'set publicly visible';
+                break;
+            case 'problemset':
+                $contest->setProblemsetPublic($value);
+                $label = 'set problemset publicly visible';
                 break;
             default:
                 throw new BadRequestHttpException('Unknown toggle type');

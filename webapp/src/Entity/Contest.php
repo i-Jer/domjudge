@@ -310,6 +310,15 @@ class Contest extends BaseApiEntity implements
     private bool $openToAllTeams = true;
 
     #[ORM\Column(
+        options: [
+            'comment' => 'Is the problemset (statements, attachments, samples) visible to anonymous visitors once the contest has started?',
+            'default' => 0,
+        ]
+    )]
+    #[Serializer\Exclude]
+    private bool $problemsetPublic = false;
+
+    #[ORM\Column(
         type: 'text',
         length: AbstractMySQLPlatform::LENGTH_LIMIT_TEXT,
         nullable: true,
@@ -893,6 +902,18 @@ class Contest extends BaseApiEntity implements
     public function isOpenToAllTeams(): bool
     {
         return $this->openToAllTeams;
+    }
+
+    public function setProblemsetPublic(bool $problemsetPublic): Contest
+    {
+        $this->problemsetPublic = $problemsetPublic;
+
+        return $this;
+    }
+
+    public function isProblemsetPublic(): bool
+    {
+        return $this->problemsetPublic;
     }
 
     public function isLocked(): bool

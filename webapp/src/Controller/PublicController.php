@@ -199,6 +199,10 @@ class PublicController extends BaseController
     #[Route(path: '/problems', name: 'public_problems')]
     public function problemsAction(): Response
     {
+        $publicContest = $this->dj->getCurrentContest(onlyPublic: true);
+        if (!$this->dj->canViewProblemset($publicContest)) {
+            throw new NotFoundHttpException('Problemset not available');
+        }
         return $this->render('public/problems.html.twig',
             $this->dj->getTwigDataForProblemsAction($this->stats));
     }
@@ -226,7 +230,7 @@ class PublicController extends BaseController
     public function contestProblemsetAction(): StreamedResponse
     {
         $contest = $this->dj->getCurrentContest(onlyPublic: true);
-        if (!$contest->getFreezeData()->started()) {
+        if (!$contest || !$contest->getFreezeData()->started() || !$this->dj->canViewProblemset($contest)) {
             throw new NotFoundHttpException('Contest problemset not found or not available');
         }
         return $contest->getContestProblemsetStreamedResponse();
@@ -261,7 +265,7 @@ class PublicController extends BaseController
     protected function getBinaryFile(int $probId, callable $response): StreamedResponse
     {
         $contest = $this->dj->getCurrentContest(onlyPublic: true);
-        if (!$contest || !$contest->getFreezeData()->started()) {
+        if (!$contest || !$contest->getFreezeData()->started() || !$this->dj->canViewProblemset($contest)) {
             throw new NotFoundHttpException(sprintf('Problem p%d not found or not available', $probId));
         }
         $contestProblem = $this->em->getRepository(ContestProblem::class)->find([

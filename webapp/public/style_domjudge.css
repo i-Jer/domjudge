@@ -231,6 +231,18 @@ del {
     overflow: hidden;
 }
 
+/* Cap the team name at roughly 30-35 characters. Longer names are clipped and
+   faded out (see .toolong:after); the full name is in the cell's title
+   tooltip. The cap can be overridden by the team_column_width setting. */
+:where(.scoreboard .scoretn) .forceWidth:not(.univ) {
+    max-width: 32ch;
+    margin-left: auto;
+    white-space: nowrap;
+}
+.scoreboard .scoretn .forceWidth.univ {
+    margin-left: auto;
+}
+
 .mobile-problem-badges {
     position: relative;
     display: block;
