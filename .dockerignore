@@ -1,0 +1,5 @@
+*
+!webapp/src
+!webapp/templates
+!webapp/migrations
+!webapp/public/style_domjudge.css
